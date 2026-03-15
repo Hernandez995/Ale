@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Alexa ❤️</title>
+
+<link href="https://fonts.googleapis.com/css?family=Roboto:300,900" rel="stylesheet">
+
+<style>
+
+/* ===== Fondo estrellas ===== */
+
+body{
+font-family:'Roboto',sans-serif;
+margin:0;
+color:white;
+background:#0a0a0a;
+overflow-x:hidden;
+position:relative;
+}
+
+body::before{
+content:"";
+position:fixed;
+width:100%;
+height:100%;
+background:url("https://www.transparenttextures.com/patterns/stardust.png");
+opacity:0.4;
+z-index:-1;
+animation:stars 100s linear infinite;
+}
+
+@keyframes stars{
+from{transform:translateY(0);}
+to{transform:translateY(-2000px);}
+}
+
+/* ===== header ===== */
+
+.header{
+text-align:center;
+padding:80px 20px;
+}
+
+.header h1{
+font-size:2.8em;
+font-weight:300;
+margin-bottom:10px;
+}
+
+/* ===== sección historia ===== */
+
+.story-section{
+padding:40px 0;
+opacity:0;
+transform:translateY(40px);
+transition: all 1s ease;
+}
+
+.story-section.visible{
+opacity:1;
+transform:translateY(0);
+}
+
+.story-section .text{
+text-align:center;
+margin-bottom:20px;
+}
+
+.story-section .text h2{
+font-size:1.6em;
+margin-bottom:10px;
+}
+
+/* ===== carrusel ===== */
+
+/* ===== carrusel ===== */
+.carousel{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:20px;
+}
+
+/* fotos con tamaño consistente */
+.carousel img{
+  width:200px;       /* ancho fijo */
+  height:200px;      /* alto fijo */
+  object-fit:cover;  /* asegura que la imagen se recorte bien */
+  border-radius:16px;
+  cursor:pointer;
+  box-shadow:0 10px 25px rgba(0,0,0,0.6);
+  border:3px solid rgba(255,255,255,0.1);
+  transition:all 0.4s ease;
+}
+
+.carousel img:hover{
+  transform:translateY(-10px) scale(1.07);
+  box-shadow:0 20px 40px rgba(0,0,0,0.8);
+}
+
+/* para pantallas más pequeñas */
+@media(max-width:900px){
+  .carousel img{
+    width:160px;
+    height:160px;
+  }
+}
+
+@media(max-width:600px){
+  .carousel img{
+    width:120px;
+    height:120px;
+  }
+}
+
+/* ===== modal foto ===== */
+
+/* ===== modal fondo ===== */
+.modal{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.85); /* fondo semi-transparente */
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    opacity:0;
+    pointer-events:none;
+    transition:0.3s;
+    z-index:1000;
+}
+
+.modal.show{
+    opacity:1;
+    pointer-events:auto;
+}
+
+/* ===== contenido del modal ===== */
+.modal-content{
+    text-align:center;
+    max-width:400px;   /* ancho máximo del modal */
+    width:90%;         /* ancho responsivo */
+    max-height:80%;    /* altura máxima */
+    overflow:auto;     /* scroll si contenido es largo */
+    animation:zoom 0.4s ease;
+    border-radius:15px;
+    background:#111;   /* color de fondo del modal */
+    padding:20px;
+}
+
+.modal-content img{
+    width:100%;        /* ocupa todo el ancho del modal */
+    height:auto;       /* mantiene proporción */
+    border-radius:15px;
+    box-shadow:0 20px 50px rgba(0,0,0,0.9);
+}
+
+.modal-content p{
+    margin-top:15px;
+    font-size:16px;
+    line-height:1.4;
+    color:white;
+}
+
+@keyframes zoom{
+
+from{transform:scale(0.7);opacity:0;}
+to{transform:scale(1);opacity:1;}
+
+}
+
+/* ===== final ===== */
+
+.final{
+text-align:center;
+padding:80px 20px;
+}
+
+.btn{
+
+background:#ff4d6d;
+
+padding:15px 30px;
+
+border-radius:30px;
+
+color:white;
+
+text-decoration:none;
+
+font-size:18px;
+
+transition:0.3s;
+
+}
+
+.btn:hover{
+
+background:#ff2d55;
+
+transform:scale(1.1);
+
+}
+
+/* ===== responsive ===== */
+
+@media(max-width:900px){
+
+.carousel img{
+
+width:150px;
+height:150px;
+
+}
+
+}
+
+@media(max-width:600px){
+
+.carousel img{
+
+width:120px;
+height:120px;
+
+}
+
+}
+
+</style>
+</head>
+
+<body>
+<audio id="musica" autoplay loop>
+    <source src="cancion.mp3" type="audio/mpeg">
+</audio>
+<div class="container">
+
+<!-- INTRO -->
+
+<div class="header">
+<h1 id="typing"></h1>
+<p>Esta página la hice pensando en ti ❤️</p>
+</div>
+
+<!-- SECCIONES NARRATIVAS -->
+
+<!-- SECCIONES NARRATIVAS INTERACTIVAS -->
+
+<div class="story-section">
+  <div class="text">
+    <h2>El inicio inesperado</h2>
+    <p>Todo comenzó un día que parecía normal. Decidí pedir tu número a nuestra compañera Gema, pero me dijo que no podía dármelo. Sin embargo, de alguna manera terminó pasándome tu Instagram.</p>
+    <p>Dudé mucho antes de escribirte, preguntándome si debería hacerlo…</p>
+  </div>
+
+  <div class="carousel">
+    <img src="imagen1.jpeg" data-msg="Ese primer contacto fue como abrir una puerta a algo que no sabía cuánto iba a cambiar mi vida ❤️">
+    <img src="imagen2.jpeg" data-msg="Dudé horas antes de enviarte un mensaje, mientras mi corazón decía que debía hacerlo 😅">
+    <img src="imagen3.jpeg" data-msg="Finalmente, un 20 de febrero a las 3 de la mañana te escribí, nervioso pero emocionado ✨">
+    <img src="imagen4.jpeg" data-msg="Ese mismo día, a las 4 de la tarde, recibí tu respuesta… sentí mariposas 💫">
+  </div>
+</div>
+
+<div class="story-section">
+  <div class="text">
+    <h2>Los primeros mensajes</h2>
+    <p>Empezamos a escribirnos y cada mensaje era un pequeño mundo de nervios y emoción.</p>
+    <p>No podía esperar a recibir tu respuesta, y cada hora que pasaba parecía eterna.</p>
+  </div>
+
+  <div class="carousel">
+    <img src="imagen13.jpeg" data-msg="El 21 de febrero, a la 1 de la madrugada, te volví a escribir… sentía que todo podría cambiar 😍">
+    <img src="imagen14.jpeg" data-msg="Tu respuesta llegó el 23 de febrero a las 12 del mediodía, y yo conteniendo la emoción 💖">
+    <img src="imagen15.jpeg" data-msg="Ese mismo 23 de febrero te pregunté si podía saludarte al día siguiente… ¡qué nervios! 😅">
+    <img src="imagen16.jpeg" data-msg="El 25 finalmente me dijiste que sí, y aunque me enojé un poco por la espera, todo fue risa al recordar a Gema 😄">
+  </div>
+</div>
+
+<div class="story-section">
+  <div class="text">
+    <h2>Nuestro primer encuentro</h2>
+    <p>El primer día que hablamos en persona fue un jueves, 26 de febrero, sin clases de español. Todo parecía tan simple, pero cada detalle quedó grabado en mi memoria.</p>
+    <p>Desde ese momento, cada conversación y cada risa comenzaron a construir algo especial entre nosotros.</p>
+  </div>
+
+  <div class="carousel">
+    <img src="imagen17.jpeg" data-msg="Ese primer encuentro fue mágico, lleno de nervios y sonrisas ❤️">
+    <img src="imagen18.jpeg" data-msg="Cada gesto tuyo me hacía sentir que estaba con alguien increíble 💖">
+    <img src="imagen19.jpeg" data-msg="Caminar juntos, hablar, reír… cada momento se volvió un recuerdo inolvidable 💫">
+    <img src="imagen20.jpeg" data-msg="Ese día entendí que todo empezaba a fluir entre nosotros 😍">
+  </div>
+</div>
+
+<div class="story-section">
+  <div class="text">
+    <h2>Pequeños grandes detalles</h2>
+    <p>Con el tiempo, los pequeños gestos fueron marcando la diferencia.</p>
+    <p>Desde un mensaje inesperado hasta reírnos de algo absurdo, todo me hacía quererte más.</p>
+  </div>
+
+  <div class="carousel">
+    <img src="imagen5.jpeg" data-msg="Siempre logras que sonría aunque el día haya sido difícil 😍">
+    <img src="imagen6.jpeg" data-msg="Nuestros recuerdos pequeños son los que más atesoro 💖">
+    <img src="imagen7.jpeg" data-msg="Cada momento contigo, por simple que sea, se siente gigante 🌟">
+    <img src="imagen8.jpeg" data-msg="Me encanta cómo eres, cómo hablas, cómo ríes… todo de ti 💕">
+  </div>
+</div>
+
+<div class="story-section">
+  <div class="text">
+    <h2>Algo que quiero decirte</h2>
+    <p>Tal vez esta página no sea perfecta, pero cada detalle fue hecho pensando en ti. Gracias por cada momento, cada risa, y por ser parte de mi vida.</p>
+  </div>
+
+  <div class="carousel">
+    <img src="imagen9.jpeg" data-msg="Momentos que nunca olvidaré, guardados en mi corazón ❤️">
+    <img src="imagen10.jpeg" data-msg="Nuestro tiempo juntos es único, mágico y lleno de risas ✨">
+    <img src="imagen11.jpeg" data-msg="Siempre pienso en ti, incluso en los días más ocupados 😄">
+    <img src="imagen12.jpeg" data-msg="Cada recuerdo contigo es un tesoro que quiero cuidar 💖">
+  </div>
+</div>
+
+<!-- MODAL FOTO -->
+
+<div class="modal" id="modal">
+<div class="modal-content">
+<img id="modal-img">
+<p id="modal-text"></p>
+</div>
+</div>
+
+<!-- FINAL -->
+
+<div class="final">
+<h1>Gracias por ver esto Alexa ❤️</h1>
+<p>Hay algo que quiero preguntarte...</p>
+<br>
+<a class="btn" href="pregunta.html">Haz clic aquí</a>
+</div>
+
+</div>
+
+<script>
+
+/* texto escribiéndose */
+
+const text="Hola Alexa ❤️";
+let i=0;
+
+function typing(){
+if(i<text.length){
+document.getElementById("typing").innerHTML+=text.charAt(i);
+i++;
+setTimeout(typing,100);
+}
+}
+
+typing();
+
+/* modal fotos */
+
+const modal=document.getElementById("modal");
+const modalImg=document.getElementById("modal-img");
+const modalText=document.getElementById("modal-text");
+
+document.querySelectorAll(".carousel img").forEach(img=>{
+
+img.addEventListener("click",()=>{
+
+modal.classList.add("show");
+
+modalImg.src=img.src;
+
+modalText.textContent=img.getAttribute("data-msg");
+
+});
+
+});
+
+modal.addEventListener("click",()=>{
+modal.classList.remove("show");
+});
+
+/* animación scroll */
+
+const sections=document.querySelectorAll('.story-section');
+
+function showSections(){
+
+sections.forEach(sec=>{
+
+const top=sec.getBoundingClientRect().top;
+
+if(top<window.innerHeight-100){
+
+sec.classList.add('visible');
+
+}
+
+});
+
+}
+
+window.addEventListener('scroll',showSections);
+window.addEventListener('load',showSections);
+modal.addEventListener("click", (e)=>{
+    if(e.target === modal){ // solo cierra si haces click fuera del contenido
+        modal.classList.remove("show");
+    }
+});
+</script>
+
+</body>
+</html>

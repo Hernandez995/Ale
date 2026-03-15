@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Una pregunta para ti</title>
+
+<style>
+
+body{
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+font-family:'Segoe UI',sans-serif;
+background:linear-gradient(135deg,#ff6a88,#ff99ac);
+overflow:hidden;
+transition:background 1s;
+}
+
+/* tarjeta */
+
+.card{
+background:white;
+padding:60px;
+border-radius:25px;
+box-shadow:0 25px 60px rgba(0,0,0,0.25);
+text-align:center;
+width:420px;
+position:relative;
+z-index:2;
+transition:transform 0.5s;
+}
+
+h1{
+color:#ff4d6d;
+margin-bottom:30px;
+}
+
+/* botones */
+
+.botones{
+display:flex;
+justify-content:center;
+gap:20px;
+}
+
+button{
+border:none;
+border-radius:40px;
+cursor:pointer;
+transition:all .35s ease;
+font-weight:600;
+}
+
+#si{
+background:#ff4d6d;
+color:white;
+padding:14px 32px;
+font-size:18px;
+box-shadow:0 8px 20px rgba(255,77,109,.4);
+}
+
+#si:hover{
+transform:scale(1.1);
+}
+
+#no{
+background:#eee;
+color:#444;
+padding:14px 32px;
+font-size:18px;
+}
+
+/* mensaje */
+
+.mensaje{
+margin-top:30px;
+min-height:40px;
+}
+
+.burbuja{
+background:#f4f4f4;
+padding:12px 18px;
+border-radius:20px;
+display:inline-block;
+opacity:0;
+transform:translateY(10px);
+transition:.4s;
+}
+
+.burbuja.show{
+opacity:1;
+transform:translateY(0);
+}
+
+/* corazones */
+
+.corazon{
+position:absolute;
+color:#ff4d6d;
+font-size:20px;
+animation:flotar linear infinite;
+}
+
+@keyframes flotar{
+
+from{
+transform:translateY(100vh) rotate(0deg);
+opacity:1;
+}
+
+to{
+transform:translateY(-10vh) rotate(360deg);
+opacity:0;
+}
+
+}
+
+/* mensaje final especial */
+.final{
+position:fixed;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%) scale(0.7);
+background:rgba(255,255,255,0.9);
+padding:50px 80px;
+border-radius:30px;
+color:#ff4d6d;
+font-size:28px;
+font-weight:700;
+text-align:center;
+box-shadow:0 15px 50px rgba(0,0,0,0.4);
+opacity:0;
+transition:all 0.8s ease;
+z-index:999;
+}
+
+.final.show{
+opacity:1;
+transform:translate(-50%,-50%) scale(1);
+}
+
+/* efecto confeti (pequeños puntos) */
+.confeti{
+position:absolute;
+width:8px;
+height:8px;
+background: #ff4d6d;
+border-radius:50%;
+opacity:0.8;
+animation:caer 3s linear forwards;
+}
+#volver{
+position:fixed;
+bottom:20px;
+left:20px;
+background:#ff4d6d;
+color:white;
+border:none;
+padding:12px 25px;
+border-radius:30px;
+cursor:pointer;
+font-size:16px;
+box-shadow:0 5px 15px rgba(0,0,0,0.3);
+transition:0.3s;
+z-index:9999;
+}
+
+#volver:hover{
+transform:scale(1.1);
+background:#ff2d55;
+}
+@keyframes caer{
+0%{transform:translateY(0) rotate(0deg); opacity:1;}
+100%{transform:translateY(100vh) rotate(360deg); opacity:0;}
+}
+
+</style>
+</head>
+
+<body>
+<audio id="musica" autoplay loop>
+    <source src="cancion3.mp3" type="audio/mpeg">
+</audio>
+<div class="card">
+
+<h1>¿Quieres seguir creando momentos conmigo? ❤️</h1>
+
+<div class="botones">
+<button id="si">Sí ❤️</button>
+<button id="no">No 😔</button>
+</div>
+
+<div class="mensaje">
+<div id="burbuja" class="burbuja"></div>
+</div>
+
+<div id="final" class="final"></div>
+<button id="volver" style="display:none;">🔙 Volver</button>
+</div>
+
+<script>
+
+let tamañoSi=18
+let tamañoNo=18
+let contador=0
+
+const frases=[
+"¿Segura? 🥺",
+"Piensa bien...",
+"Prometo hacerte reír 😅",
+"Alexa por favor 😭",
+"Ok pero piénsalo otra vez...",
+"Última oportunidad 😔"
+]
+
+const si=document.getElementById("si")
+const no=document.getElementById("no")
+const burbuja=document.getElementById("burbuja")
+const final=document.getElementById("final")
+
+/* botón no */
+no.onclick=()=>{
+
+burbuja.innerText=frases[contador%frases.length]
+burbuja.classList.remove("show")
+
+setTimeout(()=>{ burbuja.classList.add("show") },50)
+
+contador++
+
+tamañoSi+=3
+tamañoNo-=1
+
+si.style.fontSize=tamañoSi+"px"
+no.style.fontSize=tamañoNo+"px"
+
+}
+
+/* botón sí */
+si.onclick=()=>{
+
+// animación tarjeta
+document.querySelector('.card').style.transform='scale(1.05)';
+
+// cambiar fondo
+document.body.style.background="linear-gradient(135deg,#ff99ac,#ffd1dc)";
+
+// mostrar mensaje final
+final.innerHTML="❤️ Sabía que dirías que sí ❤️"
+final.classList.add("show");
+
+// ocultar burbuja
+burbuja.style.display="none";
+
+// explosión corazones
+explosion(50);
+
+// confeti
+for(let i=0;i<40;i++){
+  setTimeout(()=>crearConfeti(), i*100);
+}
+
+}
+
+/* corazones flotando */
+function crearCorazon(){
+const corazon=document.createElement("div")
+corazon.className="corazon"
+corazon.innerHTML="❤️"
+corazon.style.left=Math.random()*100+"vw"
+corazon.style.animationDuration=3+Math.random()*3+"s"
+document.body.appendChild(corazon)
+setTimeout(()=>{ corazon.remove() },6000)
+}
+
+/* explosión de corazones */
+function explosion(cantidad){
+for(let i=0;i<cantidad;i++){
+setTimeout(crearCorazon,i*80)
+}
+}
+
+/* confeti */
+function crearConfeti(){
+const confeti=document.createElement("div")
+confeti.className="confeti"
+confeti.style.left=Math.random()*100+"vw"
+confeti.style.background=`hsl(${Math.random()*360},80%,70%)`
+document.body.appendChild(confeti)
+setTimeout(()=>{ confeti.remove() },3000)
+}
+// botón volver
+const volver = document.getElementById("volver");
+
+// mostrar el botón solo cuando diga Sí
+si.onclick = ()=>{
+    // animaciones existentes
+    document.querySelector('.card').style.transform='scale(1.05)';
+    document.body.style.background="linear-gradient(135deg,#ff99ac,#ffd1dc)";
+    final.innerHTML="❤️ Sabía que dirías que sí ❤️";
+    final.classList.add("show");
+    burbuja.style.display="none";
+    explosion(50);
+    for(let i=0;i<40;i++){ setTimeout(()=>crearConfeti(), i*100); }
+
+    // mostrar botón volver
+    volver.style.display="block";
+}
+
+// acción del botón volver
+volver.onclick = ()=>{
+    window.history.back(); // regresa a la página anterior
+}
+</script>
+
+</body>
+</html>
